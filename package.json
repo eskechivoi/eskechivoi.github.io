@@ -16,7 +16,7 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build && cpy CNAME build/",
+    "predeploy": "pnpm build && (if [ -f CNAME ]; then cpy CNAME build/; fi)",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
