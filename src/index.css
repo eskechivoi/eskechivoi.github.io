@@ -297,6 +297,51 @@ hr {
   transform: translateY(-1px);
 }
 
+@media (max-width: 991.98px) {
+  .navbar {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .navbar-collapse:not(.show) {
+    display: none !important;
+  }
+
+  .navbar-collapse.show {
+    background-color: #50b6dc;
+    margin-top: 12px;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    width: calc(100% + 2rem);
+    padding-bottom: 0;
+    border-top: 2px solid #1a6064;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-dropdown-menu .nav-item {
+    width: 100%;
+    border-bottom: 1px solid rgba(26, 96, 100, 0.15);
+  }
+
+  .mobile-dropdown-menu .nav-item:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-dropdown-menu .nav-link {
+    display: block;
+    width: 100%;
+    color: #1a6064 !important;
+  }
+
+  .mobile-dropdown-menu .nav-link:hover {
+    background-color: #1a6064 !important;
+    color: #63ccec !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
