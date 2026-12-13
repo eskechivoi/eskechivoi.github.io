@@ -2,6 +2,11 @@
   "name": "ghpages",
   "version": "0.1.0",
   "private": true,
+  "pnpm": {
+    "overrides": {
+      "glob": "^14.0.6"
+    }
+  },
   "dependencies": {
     "@ionic/react": "^8.4.1",
     "ionicons": "^7.4.0",
