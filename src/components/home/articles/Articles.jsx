@@ -1,70 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import PdfArticleRow from './pdfArticles/PdfArticleRow';
-import MarkdownArticleRow from './mdArticles/MarkdownArticleRow';
+import React, { useState } from 'react';
 
 const Articles = ({ articles }) => {
-	const [visiblePdf, setVisiblePdf] = useState(null);
+    const [openPdfIndex, setOpenPdfIndex] = useState(null);
 
-	const openPdf = (pdfId) => {
-		setVisiblePdf(pdfId);
-	};
+    const togglePdfPreview = (index) => {
+        if (openPdfIndex === index) {
+            setOpenPdfIndex(null);
+        } else {
+            setOpenPdfIndex(index);
+        }
+    };
 
-	const closePdf = (pdfId) => {
-		setVisiblePdf(null);
-	};
+    const getCategoryBadgeStyle = (cat) => {
+        if (cat.includes('AWS') || cat.includes('Cloud')) return 'bg-primary text-white';
+        if (cat.includes('Cryptography') || cat.includes('Security')) return 'bg-danger text-white';
+        if (cat.includes('Forensics')) return 'bg-warning text-dark';
+        return 'bg-info text-dark';
+    };
 
-	useEffect(() => { 
-		const handleResize = () => { 
-			if (window.innerWidth < 1500) { setVisiblePdf(null); } 
-		}; 
-		window.addEventListener('resize', handleResize); 
-		return () => { 
-			window.removeEventListener('resize', handleResize); 
-		}; 
-	}, []);
+    return (
+        <div className="container py-5">
+            <h2 className="text-center fw-bold mb-3" style={{ color: '#1a6064' }}>Articles</h2>
+            <p className="text-center text-muted mb-4">Technical write-ups, guides, and security research</p>
+            <hr className="hr-socials mb-5"/>
 
-	return (
-		<div>
-			<h1 style={{ marginTop: '50px', textAlign: 'center' }}>Articles</h1>
-			<hr className="hr-socials" />
-			<table className="table table-hover">
-			<tbody>
-				{articles.map((article, index) => (
-				article.pdfLink ? (
-					<PdfArticleRow
-						key={index}
-						language={article.language}
-						category={article.category}
-						text={article.text}
-						pdfLink={article.pdfLink}
-						pdfId={`pdf-${index}`}
-						onOpen={openPdf}
-						onClose={closePdf}
-						isVisible={visiblePdf === `pdf-${index}`}
-					/>
-				) : (
-					<MarkdownArticleRow
-						key={index}
-						language={article.language}
-						category={article.category}
-						text={article.text}
-						mdName={article.mdName}
-					/>
-				)
-				))}
-			</tbody>
-			</table>
-			{articles.map((article, index) => (
-				<iframe
-					key={index}
-					id={`pdf-${index}`}
-					className="pdf"
-					src={article.pdfLink}
-					style={{ display: visiblePdf === `pdf-${index}` ? 'block' : 'none' }}
-				></iframe>
-			))}
-		</div>
-	);
+            <div className="row g-4 justify-content-center">
+                {articles.map((article, index) => {
+                    const isPreviewOpen = openPdfIndex === index;
+
+                    return (
+                        <div className="col-lg-10" key={index}>
+                            <div className="card shadow-sm border-0 rounded-4 p-4 bg-white article-card-modern">
+                                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                                    <div className="d-flex align-items-center gap-2">
+                                        <span className={`badge px-3 py-1 rounded-pill fw-bold ${article.language === 'EN' ? 'bg-secondary text-white' : 'bg-dark text-white'}`}>
+                                            {article.language}
+                                        </span>
+                                        <span className={`badge px-3 py-1 rounded-pill fw-semibold ${getCategoryBadgeStyle(article.category)}`}>
+                                            {article.category}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p className="text-dark fs-6 mb-4 fw-medium" style={{ lineHeight: '1.6' }}>
+                                    {article.text}
+                                </p>
+
+                                <div className="d-flex flex-wrap align-items-center gap-3">
+                                    {article.pdfLink ? (
+                                        <>
+                                            <a 
+                                                href={article.pdfLink} 
+                                                download 
+                                                className="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold"
+                                            >
+                                                <ion-icon name="download-outline" style={{fontSize: '1.1rem'}}></ion-icon> Download PDF
+                                            </a>
+                                            <button 
+                                                onClick={() => togglePdfPreview(index)}
+                                                className={`btn btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm ${isPreviewOpen ? 'btn-danger text-white' : 'btn-info text-dark'}`}
+                                            >
+                                                <ion-icon name={isPreviewOpen ? "eye-off-outline" : "eye-outline"} style={{fontSize: '1.1rem'}}></ion-icon> 
+                                                {isPreviewOpen ? 'Close Preview' : 'Preview PDF'}
+                                            </button>
+                                        </>
+                                    ) : (
+                                        <a 
+                                            href={`/articles/${article.mdName}`} 
+                                            className="btn btn-dark btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold"
+                                        >
+                                            <ion-icon name="document-text-outline" style={{fontSize: '1.1rem'}}></ion-icon> Read Article
+                                        </a>
+                                    )}
+                                </div>
+
+                                {/* Inline PDF Viewer directly below the selected article */}
+                                {isPreviewOpen && article.pdfLink && (
+                                    <div className="mt-4 pt-3 border-top animate-fade-in">
+                                        <div className="ratio ratio-16x9 rounded-4 overflow-hidden shadow border mb-3" style={{ height: '500px' }}>
+                                            <iframe 
+                                                src={article.pdfLink} 
+                                                title="PDF Inline Preview" 
+                                                className="w-100 h-100 border-0"
+                                            ></iframe>
+                                        </div>
+                                        <div className="d-flex justify-content-end">
+                                            <button 
+                                                onClick={() => togglePdfPreview(index)}
+                                                className="btn btn-sm btn-outline-danger rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm"
+                                            >
+                                                <ion-icon name="eye-off-outline" style={{fontSize: '1.1rem'}}></ion-icon> Close Preview
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
 };
 
 export default Articles;

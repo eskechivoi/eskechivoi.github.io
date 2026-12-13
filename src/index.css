@@ -270,3 +270,14 @@ hr {
   background-color: #e9ecef !important;
   transform: translateY(-2px);
 }
+
+/* Modern Article Cards */
+.article-card-modern {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 4px solid #1a6064 !important;
+}
+
+.article-card-modern:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,.08) !important;
+}

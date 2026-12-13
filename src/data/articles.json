@@ -7,13 +7,13 @@
     },
     { 
         "language": "ES",
-        "category": "Criptografía",
+        "category": "Cryptography",
         "text": "Qué es un algoritmo hash, como funciona, cuales son sus debilidades, y como podemos utilizarlos para comprobar la integridad de los archivos.", 
         "pdfLink": "/articles/Hashing.pdf" 
     },
     { 
         "language": "ES",
-        "category": "Forense",
+        "category": "Digital Forensics",
         "text": "Detección del troyano Zeus en un sistema con la herramienta volatility, y rastreo de los atacantes.", 
         "pdfLink": "/articles/Zeus-WriteUp.pdf" 
     }
