@@ -354,7 +354,6 @@ hr {
     position: relative;
   }
 
-  /* Animated expanding/contracting line from center */
   .navbar-collapse::before {
     content: '';
     position: absolute;
@@ -403,6 +402,7 @@ hr {
     display: block;
     width: 100%;
     color: #1a6064 !important;
+    border-radius: 0 !important;
   }
 
   .mobile-dropdown-menu .nav-link:hover {
@@ -411,6 +411,20 @@ hr {
     border-radius: 0 !important;
     box-shadow: none !important;
     transform: none !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-collapse {
+    display: flex !important;
+  }
+  .mobile-dropdown-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1.5rem;
+  }
+  .mobile-dropdown-menu .nav-link {
+    border-radius: 50rem !important;
   }
 }
 

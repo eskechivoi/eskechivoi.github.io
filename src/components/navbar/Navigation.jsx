@@ -29,21 +29,21 @@ const Navigation = () => {
 
         {/* Collapsible Navbar Menu */}
         <div className={`collapse navbar-collapse justify-content-center ${isOpen ? 'show' : ''}`} id="navbarNav">
-          <ul className="navbar-nav mb-0 align-items-center py-0 flex-column w-100 gap-0 mobile-dropdown-menu">
-            <li className="nav-item w-100">
-              <a className="nav-link fw-bold px-3 py-3 rounded-0 text-center nav-custom-link" href="#home" onClick={handleLinkClick}>About</a>
+          <ul className="navbar-nav mb-0 align-items-center py-0 mobile-dropdown-menu">
+            <li className="nav-item">
+              <a className="nav-link fw-bold px-3 py-3 py-lg-2 rounded-pill nav-custom-link text-center text-lg-start" href="#home" onClick={handleLinkClick}>About</a>
             </li>
-            <li className="nav-item w-100">
-              <a className="nav-link fw-bold px-3 py-3 rounded-0 text-center nav-custom-link" href="#skills" onClick={handleLinkClick}>Expertise</a>
+            <li className="nav-item">
+              <a className="nav-link fw-bold px-3 py-3 py-lg-2 rounded-pill nav-custom-link text-center text-lg-start" href="#skills" onClick={handleLinkClick}>Expertise</a>
             </li>
-            <li className="nav-item w-100">
-              <a className="nav-link fw-bold px-3 py-3 rounded-0 text-center nav-custom-link" href="#projects" onClick={handleLinkClick}>Projects</a>
+            <li className="nav-item">
+              <a className="nav-link fw-bold px-3 py-3 py-lg-2 rounded-pill nav-custom-link text-center text-lg-start" href="#projects" onClick={handleLinkClick}>Projects</a>
             </li>
-            <li className="nav-item w-100">
-              <a className="nav-link fw-bold px-3 py-3 rounded-0 text-center nav-custom-link" href="#articles" onClick={handleLinkClick}>Articles</a>
+            <li className="nav-item">
+              <a className="nav-link fw-bold px-3 py-3 py-lg-2 rounded-pill nav-custom-link text-center text-lg-start" href="#articles" onClick={handleLinkClick}>Articles</a>
             </li>
-            <li className="nav-item w-100">
-              <a className="nav-link fw-bold px-3 py-3 rounded-0 text-center nav-custom-link" href="#contact" onClick={handleLinkClick}>Contact</a>
+            <li className="nav-item">
+              <a className="nav-link fw-bold px-3 py-3 py-lg-2 rounded-pill nav-custom-link text-center text-lg-start" href="#contact" onClick={handleLinkClick}>Contact</a>
             </li>
           </ul>
         </div>
