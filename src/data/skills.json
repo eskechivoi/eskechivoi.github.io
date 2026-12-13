@@ -1,34 +1,27 @@
 [
     {
-        "header": "Python Development",
+        "header": "Orchestration & Cloud (Azure & K8s)",
         "dots": [
-            "Development of a Python MQTT library for embedded systems.",
-            "Creation of a keyword library for automated testing with Robot Framework.",
-            "Development of load tests for REST APIs in Python, handling complex object models.",
-            "Experience developing short Python scripts to create simulation files."
+            "Maintenance and implementation of microservices architectures orchestrated by Kubernetes, specifically deployed on Azure Kubernetes Service (AKS).",
+            "Intensive use of cloud native Azure services, including Azure OAuth, Azure Identity services, and Azure Container Registry (ACR) for artifact management."
         ]
     },
     {
-        "header": "Infrastructure",
+        "header": "CI/CD & Automation (Jenkins Expert)",
         "dots": [
-            "Integration of regression tests into a CI/CD pipeline using GitLab/BitBucket and Jenkins.",
-            "Work in a Kubernetes environment with a microservices architecture.",
-            "Use of AWS CloudWatch to monitor microservices metrics.",
-            "Worked in an automatic container deployment environment in Proxmox.",
-            "Part of the infrastructure team of the cybersecurity association SUGUS.",
-            "Currently studying for the AWS Certified SysOps Administrator – Associate certification."
-        ],
-        "links": [
-            {
-                "dot": 4,
-                "text": "Link to the environment",
-                "href": "https://sugusuva.es/ctfd/"
-            },
-            {
-                "dot": 5,
-                "text": "Visit sugusuva.es",
-                "href": "https://sugusuva.es"
-            }
+            "Extensive mastery of Jenkins as primary CI/CD tool over the past year: building complex pipelines, automated workflows, and comprehensive infrastructure automation.",
+            "Deep integration of Jenkins with the Atlassian ecosystem (Bitbucket, Jira, Confluence) for streamlined code management and traceability.",
+            "Participation in the implementation of an innovative AI-powered automated code reviewer triggered upon creating Pull Requests in Bitbucket.",
+            "Experience with alternative pipelines using Bamboo, Azure DevOps (ADO) and GitLab CI/CD."
+        ]
+    },
+    {
+        "header": "Advanced Observability & Monitoring",
+        "dots": [
+            "Comprehensive implementation of monitoring and telemetry stacks.",
+            "Experience with the ELK Stack (Elasticsearch, Logstash, Kibana, Filebeat) and APM solutions like New Relic.",
+            "Proficient in Prometheus, Mimir, Grafana dashboards, and designing custom exporters for specialized metrics.",
+            "Utilization of Azure Log Analytics and AWS CloudWatch for centralized cloud log management and analysis."
         ]
     },
     { 
@@ -36,7 +29,8 @@
         "dots": [ 
             "I regularly attend cybersecurity congresses and conferences in Spain, most recently \"Navaja Negra\".",
             "I have obtained a certification from TCM Security Academy, titled \"Practical Web Application Security and Testing\".",
-            "I actively participate in various challenges and machines on HTB!"
+            "I actively participate in various challenges and machines on HTB!",
+            "Over 4 years designing and developing custom challenges for the annual CTF of our organization 'SUGUS'."
         ], 
         "links": [
             {
@@ -44,6 +38,28 @@
                 "text": "Visit my HackTheBox Profile!",
                 "href": "https://app.hackthebox.com/profile/829472"
             }
-        ]
+        ],
+        "collapsible": {
+            "dot": 4,
+            "title": "Explore SUGUS CTF Challenge Repositories",
+            "items": [
+                {
+                    "text": "CYBER-WebChallenges-CTF2025",
+                    "href": "https://github.com/eskechivoi/CYBER-WebChallenges-CTF2025"
+                },
+                {
+                    "text": "CYBER-SUGameS-CTF2024",
+                    "href": "https://github.com/eskechivoi/CYBER-SUGameS-CTF2024"
+                },
+                {
+                    "text": "CYBER-WebChallenges-CTF2023",
+                    "href": "https://github.com/eskechivoi/CYBER-WebChallenges-CTF2023"
+                },
+                {
+                    "text": "CYBER-VulnWebApp",
+                    "href": "https://github.com/eskechivoi/CYBER-VulnWebApp"
+                }
+            ]
+        }
     }
 ]

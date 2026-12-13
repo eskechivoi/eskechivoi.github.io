@@ -1,5 +1,4 @@
 import React from "react";
-import About from "./About";
 import Articles from "./articles/Articles";
 import Skills from "./skills/Skills";
 import Introduction from "./Introduction";
@@ -14,15 +13,14 @@ const Home = () => {
         <div>
             <section id="home">
                 <Introduction />
-                <About />
             </section>
-            <section id="skills" style={{marginBottom: '50px'}}>
+            <section id="skills" className="py-5" style={{backgroundColor: '#f8f9fa'}}>
                 <Skills skillsJson={skillsData}/>
             </section>
-            <section id="projects">
+            <section id="projects" className="py-5">
                 <Projects projectsJson={projectData}/>
             </section>
-            <section id="articles" style={{marginBottom: '50px'}}>
+            <section id="articles" className="py-5" style={{backgroundColor: '#f8f9fa'}}>
                 <Articles articles={articleData}/>
             </section>
         </div>
