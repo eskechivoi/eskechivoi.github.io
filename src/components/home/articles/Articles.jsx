@@ -13,9 +13,16 @@ const Articles = ({ articles }) => {
 
     const getCategoryBadgeStyle = (cat) => {
         if (cat.includes('AWS') || cat.includes('Cloud')) return 'bg-primary text-white';
-        if (cat.includes('Cryptography') || cat.includes('Security')) return 'bg-danger text-white';
+        if (cat.includes('Cryptography') || cat.includes('Security')) return 'text-white';
         if (cat.includes('Forensics')) return 'bg-warning text-dark';
         return 'bg-info text-dark';
+    };
+
+    const getCategoryCustomStyle = (cat) => {
+        if (cat.includes('Cryptography') || cat.includes('Security')) {
+            return { backgroundColor: '#17494d' };
+        }
+        return {};
     };
 
     return (
@@ -36,7 +43,10 @@ const Articles = ({ articles }) => {
                                         <span className={`badge px-3 py-1 rounded-pill fw-bold ${article.language === 'EN' ? 'bg-secondary text-white' : 'bg-dark text-white'}`}>
                                             {article.language}
                                         </span>
-                                        <span className={`badge px-3 py-1 rounded-pill fw-semibold ${getCategoryBadgeStyle(article.category)}`}>
+                                        <span 
+                                            className={`badge px-3 py-1 rounded-pill fw-semibold ${getCategoryBadgeStyle(article.category)}`}
+                                            style={getCategoryCustomStyle(article.category)}
+                                        >
                                             {article.category}
                                         </span>
                                     </div>
@@ -58,7 +68,8 @@ const Articles = ({ articles }) => {
                                             </a>
                                             <button 
                                                 onClick={() => togglePdfPreview(index)}
-                                                className={`btn btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm ${isPreviewOpen ? 'btn-danger text-white' : 'btn-info text-dark'}`}
+                                                className={`btn btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm ${isPreviewOpen ? 'text-white' : 'text-dark'}`}
+                                                style={{ backgroundColor: isPreviewOpen ? '#1a6064' : '#63ccec' }}
                                             >
                                                 <ion-icon name={isPreviewOpen ? "eye-off-outline" : "eye-outline"} style={{fontSize: '1.1rem'}}></ion-icon> 
                                                 {isPreviewOpen ? 'Close Preview' : 'Preview PDF'}
@@ -87,7 +98,8 @@ const Articles = ({ articles }) => {
                                         <div className="d-flex justify-content-end">
                                             <button 
                                                 onClick={() => togglePdfPreview(index)}
-                                                className="btn btn-sm btn-outline-danger rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm"
+                                                className="btn btn-sm rounded-pill px-4 py-2 d-flex align-items-center gap-2 fw-semibold shadow-sm text-white"
+                                                style={{ backgroundColor: '#1a6064' }}
                                             >
                                                 <ion-icon name="eye-off-outline" style={{fontSize: '1.1rem'}}></ion-icon> Close Preview
                                             </button>
