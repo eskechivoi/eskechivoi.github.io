@@ -281,3 +281,27 @@ hr {
   transform: translateY(-3px);
   box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,.08) !important;
 }
+
+/* Modern Navbar Styling */
+.nav-custom-link {
+  font-family: 'Josefin Sans', sans-serif;
+  color: #1a6064 !important;
+  font-size: 1.1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-custom-link:hover {
+  background-color: #fff;
+  color: #1a6064 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  padding-top: 70px;
+}
